@@ -1,13 +1,13 @@
 import { NativeEventEmitter } from 'react-native';
 
-const startDfuMock = jest.fn(async () => 'DFU_COMPLETED');
-const abortDfuMock = jest.fn(async () => true);
+const mockStartDfu = jest.fn(async () => 'DFU_COMPLETED');
+const mockAbortDfu = jest.fn(async () => true);
 
 jest.mock('../NativeRnNordicDfu', () => ({
   __esModule: true,
   default: {
-    startDfu: (options: unknown) => startDfuMock(options),
-    abortDfu: () => abortDfuMock(),
+    startDfu: (options: unknown) => mockStartDfu(options),
+    abortDfu: () => mockAbortDfu(),
     addListener: jest.fn(),
     removeListeners: jest.fn(),
   },
@@ -15,8 +15,8 @@ jest.mock('../NativeRnNordicDfu', () => ({
 
 describe('react-native-nordic-dfu-turbo', () => {
   beforeEach(() => {
-    startDfuMock.mockClear();
-    abortDfuMock.mockClear();
+    mockStartDfu.mockClear();
+    mockAbortDfu.mockClear();
   });
 
   it('starts dfu with required options', async () => {
@@ -26,7 +26,7 @@ describe('react-native-nordic-dfu-turbo', () => {
       filePath: '/tmp/firmware.zip',
     });
 
-    expect(startDfuMock).toHaveBeenCalledWith(
+    expect(mockStartDfu).toHaveBeenCalledWith(
       expect.objectContaining({
         deviceAddress: 'AA:BB:CC:DD:EE:FF',
         filePath: '/tmp/firmware.zip',
@@ -44,7 +44,7 @@ describe('react-native-nordic-dfu-turbo', () => {
   it('aborts dfu', async () => {
     const api = require('../index');
     await expect(api.abortDfu()).resolves.toBe(true);
-    expect(abortDfuMock).toHaveBeenCalled();
+    expect(mockAbortDfu).toHaveBeenCalled();
   });
 
   it('exposes event emitter helpers', () => {
