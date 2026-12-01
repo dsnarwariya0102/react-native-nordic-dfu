@@ -1,6 +1,6 @@
 {
   "name": "react-native-nordic-dfu-turbo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Nordic DFU OTA firmware update for React Native TurboModules",
   "source": "./src/index.tsx",
   "main": "./lib/commonjs/index.js",
